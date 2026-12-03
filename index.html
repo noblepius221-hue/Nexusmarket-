@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Market - Multi-Vendor Ecosystem</title>
+    <style>
+        :root {
+            --bg-deep: #0B1220;
+            --surface: #132238;
+            --surface-card: #1a2c4e;
+            --accent-gold: #F5B83D;
+            --accent-blue: #4F8CFF;
+            --text-main: #EEF1F8;
+            --text-muted: #94a3b8;
+            --danger: #EF4444;
+            --success: #10B981;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg-deep); color: var(--text-main); min-height: 100vh; overflow-x: hidden; position: relative; }
+
+        /* INTRO ANIMATION OVERLAY */
+        #intro-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #000; z-index: 9999; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; transition: opacity 1.2s ease;
+        }
+        .galaxy-star {
+            position: absolute; width: 4px; height: 4px; background: #FFF;
+            border-radius: 50%; animation: fallStars 2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+        @keyframes fallStars {
+            0% { transform: translateY(-400px) scale(0.2) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(400px) scale(1.8) rotate(360deg); opacity: 0; }
+        }
+        .intro-logo-box {
+            opacity: 0; transform: scale(0.4); text-align: center;
+            animation: revealLogo 1.6s 1.8s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .intro-logo-box img { width: 220px; height: 220px; object-fit: contain; filter: drop-shadow(0 0 25px rgba(245, 184, 61, 0.5)); border-radius: 50%; }
+        .intro-logo-box h1 { color: var(--accent-gold); font-size: 2.2rem; margin-top: 15px; letter-spacing: 3px; font-weight: 800; }
+        @keyframes revealLogo {
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* DYNAMIC DASHBOARD BACKGROUND */
+        .dashboard-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1;
+            transition: background 1.2s ease;
+        }
+        .night-sky { background: radial-gradient(circle at center, #132238 0%, #0B1220 100%); }
+        .day-sky { background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%); }
+
+        /* APP WRAPPER */
+        .app-container { max-width: 1280px; margin: 0 auto; padding: 25px; display: none; }
+        
+        /* NAVIGATION BAR */
+        .nav-header {
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(19, 34, 56, 0.88); padding: 12px 25px; border-radius: 14px;
+            backdrop-filter: blur(12px); margin-bottom: 30px; border: 1px solid rgba(79, 140, 255, 0.25);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3); flex-wrap: wrap; gap: 15px;
+        }
+        .brand-area { display: flex; align-items: center; gap: 12px; }
+        .brand-area img { width: 45px; height: 45px; object-fit: contain; border-radius: 50%; }
+        .brand-title { color: var(--accent-gold); font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; }
+        
+        .nav-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+        .tab-btn {
+            background: transparent; border: none; color: var(--text-main);
+            font-size: 0.95rem; font-weight: 600; cursor: pointer; padding: 10px 16px;
+            border-radius: 8px; transition: 0.3s;
+        }
+        .tab-btn.active, .tab-btn:hover { background: var(--accent-blue); color: #FFF; box-shadow: 0 4px 12px rgba(79, 140, 255, 0.4); }
+        .time-toggle { background: var(--accent-gold); color: #000; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; }
+        .time-toggle:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* SECTIONS */
+        .section { display: none; animation: fadeIn 0.4s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* CARDS & UI ELEMENTS */
+        .card {
+            background: rgba(19, 34, 56, 0.88); border: 1px solid rgba(79, 140, 255, 0.25);
+            border-radius: 16px; padding: 25px; margin-bottom: 25px; backdrop-filter: blur(10px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+        }
+        h2 { color: var(--accent-gold); margin-bottom: 15px; font-size: 1.8rem; font-weight: 700; }
+        h3 { color: var(--text-main); margin-bottom: 12px; font-size: 1.2rem; }
+        input, textarea, select {
+            width: 100%; padding: 12px 15px; margin: 10px 0; background: #0B1220;
+            border: 1px solid #334155; border-radius: 8px; color: #FFF; font-size: 1rem;
+            transition: border 0.2s;
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--accent-blue); }
+        button.primary-btn {
+            background: var(--accent-gold); color: #0B1220; font-weight: bold;
+            border: none; padding: 12px 24px; border-radius: 8px; cursor: pointer; font-size: 1rem; transition: 0.2s;
+        }
+        button.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(245, 184, 61, 0.4); }
+
+        /* MARKET & VIDEO FEED GRID */
+        .market-grid { display: grid; grid-template-columns: repeat(
